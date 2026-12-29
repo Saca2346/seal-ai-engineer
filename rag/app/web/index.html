@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanya Laporan</title>
+<style>
+:root{--latar:#fff;--lembut:#fbf3ed;--garis:#e9dbd0;--teks:#33261f;--redup:#6f5f55;--bata:#b5432e;--bata-tua:#8f3322;--kuning:#f0b84b;--kuning-muda:#fdf1d8;--hijau:#26706b;--hijau-muda:#e3f1ef;--r:12px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100dvh;display:grid;grid-template:auto 1fr/300px minmax(0,1fr);grid-template-areas:"kepala kepala" "sisi utama";font:16px/1.6 system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:var(--teks);background:var(--latar)}
+body.lihat{grid-template-columns:260px minmax(0,1fr) minmax(360px,40vw);grid-template-areas:"kepala kepala kepala" "sisi utama lihat"}
+button,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+:focus-visible{outline:3px solid var(--hijau);outline-offset:2px}
+header{grid-area:kepala;display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--bata);color:#fff}
+header h1{font-size:20px;line-height:1.2;margin:0;font-weight:650;white-space:nowrap}
+header p{margin:0;font-size:14px;margin-left:auto;text-align:right}
+header a{color:#fff;font-size:14px;white-space:nowrap}
+aside{grid-area:sisi;background:var(--lembut);border-right:1px solid var(--garis);padding:18px 16px;overflow:auto;display:flex;flex-direction:column;gap:22px}
+h2{font-size:15px;margin:0 0 8px;font-weight:650}
+.lepas{display:block;border:2px dashed #d3a68f;border-radius:var(--r);padding:16px 12px;text-align:center;background:#fff;cursor:pointer;font-size:15px}
+.lepas:hover,.seret .lepas{border-color:var(--bata);background:#fff8f3}
+.lepas b{color:var(--bata)}
+.lepas input{position:absolute;width:1px;height:1px;opacity:0}
+.lepas:focus-within{outline:3px solid var(--hijau);outline-offset:2px}
+.lepas small{display:block;color:var(--redup);font-size:13px}
+.dok{margin-top:10px;background:#fff;border:1px solid var(--garis);border-radius:var(--r);padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+.dok label{display:flex;gap:8px;align-items:flex-start;padding:3px 0;cursor:pointer}
+.dok small{color:var(--redup);display:block}
+.dok input{accent-color:var(--bata);margin-top:5px}
+#proses{margin-top:10px;font-size:14px;background:var(--kuning-muda);border-radius:var(--r);padding:10px 12px}
+.batang{height:6px;border-radius:3px;background:#f3dcae;overflow:hidden;margin-top:8px}
+.batang i{display:block;height:100%;width:35%;background:var(--bata);border-radius:3px;animation:jalan 1.4s ease-in-out infinite}
+@keyframes jalan{from{transform:translateX(-110%)}to{transform:translateX(300%)}}
+.contoh{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.contoh button{width:100%;text-align:left;background:#fff;border:1px solid var(--garis);border-radius:9px;padding:8px 10px;font-size:14px;line-height:1.4}
+.contoh button:hover:not(:disabled){border-color:var(--bata);color:var(--bata-tua)}
+main{grid-area:utama;display:flex;flex-direction:column;min-height:0}
+#obrolan{flex:1;overflow:auto;padding:24px 24px 8px}
+.isi{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+#kosong{padding:9vh 0 0}
+#kosong h2{font-size:28px;line-height:1.25;margin-bottom:10px;color:var(--bata-tua)}
+#kosong p{margin:0;font-size:17px;max-width:56ch;color:var(--redup)}
+#contoh2{display:none}
+.tanya{scroll-margin-top:16px;align-self:flex-end;max-width:85%;background:var(--bata);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 16px;overflow-wrap:anywhere}
+.jawab{background:var(--lembut);border-radius:4px 16px 16px 16px;padding:16px 18px;overflow-wrap:anywhere}
+.jawab p{margin:0 0 10px}.jawab p:last-child{margin:0}
+.jawab ol,.jawab ul{margin:0 0 10px;padding-left:26px}.jawab li{margin:3px 0}
+.gulir{overflow-x:auto;margin:0 0 10px}
+.jawab table{border-collapse:collapse;font-size:14px;background:#fff}
+.jawab th,.jawab td{border:1px solid var(--garis);padding:5px 9px;text-align:left;font-variant-numeric:tabular-nums}
+.jawab th{background:#f6e3d8}
+.rujuk{border:0;background:var(--hijau-muda);color:var(--hijau);border-radius:6px;padding:1px 7px;font-size:13px;font-weight:600;white-space:nowrap;vertical-align:1px}
+.rujuk:hover{background:var(--hijau);color:#fff}
+.ingat{background:var(--kuning-muda);border:1px solid var(--kuning);border-radius:9px;padding:9px 12px;margin-top:12px;font-size:15px}
+.gagal{background:#fdeae6;border:1px solid #e3a294;border-radius:var(--r);padding:12px 16px}
+.gagal button,.aksi button{background:#fff;border:1px solid var(--garis);border-radius:8px;padding:4px 11px;font-size:14px}
+.gagal button{margin-top:8px;border-color:var(--bata);color:var(--bata-tua)}
+.sumber{margin-top:14px;padding-top:12px;border-top:1px solid var(--garis)}
+.sumber h3{font-size:14px;margin:0 0 7px;font-weight:650}
+.keping{display:flex;flex-wrap:wrap;gap:7px}
+.keping button{background:#fff;border:1px solid #a9cdc9;color:var(--hijau);border-radius:18px;padding:4px 12px;font-size:14px;font-weight:600}
+.keping button:hover,.keping button[aria-pressed=true]{background:var(--hijau);border-color:var(--hijau);color:#fff}
+.aksi{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;font-size:13px;color:var(--redup)}
+.aksi button:hover{border-color:var(--bata)}
+details{font-size:14px;margin-top:10px}summary{cursor:pointer;color:var(--redup)}
+details .gulir{margin-top:8px}
+.titik span{display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;background:var(--bata);animation:kedip 1.2s infinite}
+.titik span:nth-child(2){animation-delay:.2s}.titik span:nth-child(3){animation-delay:.4s}
+@keyframes kedip{0%,70%,100%{opacity:.25}35%{opacity:1}}
+form{padding:10px 24px 18px}
+.kotak{max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:flex-end;border:2px solid var(--garis);border-radius:16px;padding:7px 7px 7px 15px;background:#fff}
+.kotak:focus-within{border-color:var(--bata)}
+textarea:focus-visible{outline:0}
+textarea{flex:1;min-width:0;border:0;outline:0;resize:none;background:none;padding:7px 0;max-height:150px;line-height:1.5}
+.kirim{background:var(--bata);color:#fff;border:0;border-radius:11px;padding:9px 18px;font-weight:600}
+.kirim:hover:not(:disabled){background:var(--bata-tua)}
+#lihat{grid-area:lihat;border-left:1px solid var(--garis);display:flex;flex-direction:column;min-height:0;background:var(--lembut)}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;border-bottom:1px solid var(--garis)}
+.bar h2{margin:0;flex:1;min-width:0}
+.bar button{background:#fff;border:1px solid var(--garis);border-radius:8px;min-width:36px;height:36px;padding:0 10px}
+.bar button:hover:not(:disabled){border-color:var(--bata)}
+#kanvas{flex:1;overflow:auto;padding:14px}
+#lembar{position:relative;margin:0 auto;background:#fff;box-shadow:0 1px 6px #33261f33;min-height:200px}
+#lembar img{display:block;width:100%}
+#sorot{position:absolute;outline:3px solid var(--bata);outline-offset:4px;border-radius:2px;pointer-events:none;scroll-margin:24px}
+#pesan{padding:24px;text-align:center;color:var(--redup)}
+.menu{display:none}
+@media(max-width:1100px){body.lihat{grid-template-columns:minmax(0,1fr) minmax(320px,44vw);grid-template-areas:"kepala kepala" "utama lihat"}body.lihat aside:not(.buka){display:none}}
+@media(max-width:760px){
+ body,body.lihat{grid-template-columns:minmax(0,1fr);grid-template-areas:"kepala" "utama"}
+ aside{display:none;position:fixed;inset:0 15% 0 0;z-index:5;box-shadow:0 0 0 100vmax #33261f66}aside.buka{display:flex!important}
+ .menu{display:inline-block;background:#fff;color:var(--bata-tua);border:0;border-radius:8px;padding:5px 12px}
+ header{padding:10px 14px}header p,header a i{display:none}header a{margin-left:auto}#contoh2{display:block;margin-top:22px}
+ #obrolan{padding:16px 14px 4px}form{padding:8px 12px 12px}#kosong{padding-top:4vh}#kosong h2{font-size:24px}
+ #lihat{position:fixed;inset:0;z-index:6}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important}.batang i{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="sisi">Dokumen</button>
+  <h1>Tanya Laporan</h1>
+  <p id="status" role="status">Menghubungkan…</p>
+  <a href="/docs" target="_blank" rel="noopener"><i style="font-style:normal">Dokumentasi </i>API</a>
+</header>
+<aside id="sisi">
+  <section>
+    <h2>Dokumen</h2>
+    <label class="lepas"><input type="file" id="file" accept="application/pdf,.pdf"><b>Pilih PDF</b> atau tarik ke sini<small>Maksimal 50 MB</small></label>
+    <div id="proses" role="status" hidden></div>
+    <div class="dok" id="dok" hidden></div>
+  </section>
+  <section>
+    <h2>Contoh pertanyaan</h2>
+    <ul class="contoh"></ul>
+  </section>
+</aside>
+<main>
+  <div id="obrolan"><div class="isi" id="isi" aria-live="polite">
+    <div id="kosong"><h2 id="sapa"></h2><p id="petunjuk"></p><div id="contoh2"><ul class="contoh"></ul></div></div>
+  </div></div>
+  <form id="form"><div class="kotak">
+    <textarea id="q" rows="1" maxlength="1000" aria-label="Pertanyaan" placeholder="Tulis pertanyaan"></textarea>
+    <button class="kirim" id="kirim">Tanya</button>
+  </div></form>
+</main>
+<section id="lihat" aria-label="Halaman sumber" hidden>
+  <div class="bar"><h2 id="judul"></h2><button id="mundur" aria-label="Halaman sebelumnya">‹</button><button id="maju" aria-label="Halaman berikutnya">›</button><button id="besar" aria-pressed="false">Perbesar</button><button id="tutup">Tutup</button></div>
+  <div id="kanvas"><div id="lembar"><img id="gambar" alt=""><div id="sorot" hidden></div></div><p id="pesan" hidden></p></div>
+</section>
+<script>
+const $ = id => document.getElementById(id), aman = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const JENIS = {teks:'teks', tabel:'tabel', grafik:'grafik', diagram_alur:'diagram alur', infografis:'infografis', ocr:'hasil pindai'};
+const CONTOH = ['Apa saja peran Unit Pelindungan Nasabah menurut POJK No. 22 Tahun 2023?','Apakah penagihan oleh Perusahaan Jasa Penagihan boleh dilakukan pada jam 21.00?','Berapa nominal dan persentase pertumbuhan kredit di sektor tambang dan konstruksi?','Berapa komposisi dana pihak ketiga (DPK) tahun 2024 dan 2025?','Bagaimana alur penanganan pengaduan nasabah?','Apa saja saluran pengaduan yang disediakan Bank Mandiri?'];
+let dokumen = {}, pilih = null, sibuk = false, unggah = false, lihat = null;
+
+async function api(url, opsi) {
+  let r;
+  try { r = await fetch(url, opsi); } catch { throw new Error('Server tidak bisa dihubungi. Pastikan uvicorn masih berjalan di terminal.'); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof j.detail === 'string' ? j.detail : 'Permintaan ditolak. Periksa isian lalu coba lagi.');
+  return j;
+}
+const kirimJson = (url, isi) => api(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(isi)});
+
+function segarkan() {
+  const nama = Object.keys(dokumen), ada = nama.length > 0;
+  if (!ada || !dokumen[pilih]) pilih = nama.length === 1 ? nama[0] : null;
+  $('dok').hidden = !ada;
+  $('dok').innerHTML = (nama.length > 1 ? `<label><input type="radio" name="d" value="" ${pilih ? '' : 'checked'}><span>Semua dokumen</span></label>` : '') +
+    nama.map(n => `<label>${nama.length > 1 ? `<input type="radio" name="d" value="${aman(n)}" ${n === pilih ? 'checked' : ''}>` : ''}<span>${aman(n)}<small>${dokumen[n].halaman} halaman, ${dokumen[n].chunk} bagian</small></span></label>`).join('');
+  $('dok').querySelectorAll('input').forEach(i => i.onchange = () => pilih = i.value || null);
+  $('sapa').textContent = ada ? 'Tanyakan isi laporannya' : 'Mulai dengan mengunggah PDF';
+  $('petunjuk').textContent = ada ? 'Setiap jawaban menyertakan halaman sumbernya. Klik nomor halaman untuk melihat bagian aslinya.' : 'Pilih laporan tahunan dalam bentuk PDF. Teks, tabel, grafik, dan diagram alurnya akan dibaca agar bisa ditanyakan.';
+  const mati = !ada || sibuk || unggah;
+  $('kirim').disabled = mati; $('q').disabled = !ada;
+  $('q').placeholder = ada ? 'Tulis pertanyaan' : 'Unggah PDF dulu untuk mulai bertanya';
+  document.querySelectorAll('.contoh button').forEach(b => b.disabled = mati);
+}
+
+async function muat() {
+  try {
+    const [h, d] = await Promise.all([api('/health'), api('/documents')]);
+    dokumen = d;
+    $('status').textContent = h.llm === 'offline' ? 'Mode tanpa LLM: hanya menampilkan kutipan' : 'Model: ' + h.llm.split(':').slice(1).join(':');
+  } catch (e) { $('status').textContent = e.message; }
+  segarkan();
+}
+
+async function unggahPdf(f) {
+  if (!f || unggah) return;
+  const p = $('proses'); p.hidden = false;
+  if (!/\.pdf$/i.test(f.name)) { p.textContent = 'File harus berupa PDF.'; return; }
+  if (f.size > 50 * 1048576) { p.textContent = 'File lebih dari 50 MB.'; return; }
+  unggah = true; segarkan();
+  p.innerHTML = '<span></span><div class="batang"><i></i></div>';
+  const t0 = Date.now(), jam = setInterval(tulis, 1000); tulis();
+  function tulis() { p.firstChild.textContent = `Membaca teks, tabel, dan grafik (${Math.round((Date.now() - t0) / 1000)} detik). Dokumen baru bisa memerlukan beberapa menit.`; }
+  try {
+    const fd = new FormData(); fd.append('file', f);
+    const h = await api('/ingest', {method:'POST', body:fd});
+    pilih = h.dokumen;
+    p.textContent = `Siap: ${h.jumlah_halaman} halaman. Terbaca ${Object.entries(h.per_jenis).map(([k, v]) => `${v} ${JENIS[k] || k}`).join(', ')}.`;
+  } catch (e) { p.textContent = e.message; }
+  clearInterval(jam); unggah = false; $('file').value = '';
+  await muat();
+}
+
+// Markdown kecil: paragraf, daftar, tabel, tebal, dan rujukan halaman. Teks selalu di-escape lebih dulu.
+function baris(s) {
+  return aman(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[hal\.\s*([^\]]+)\]/gi, (m, isi) => {
+    const hal = isi.match(/\d+/g); return hal ? hal.map(n => `<button type="button" class="rujuk" data-hal="${n}">hal. ${n}</button>`).join(' ') : m; });
+}
+function markdown(t) {
+  const L = t.split('\n'), out = []; let i = 0;
+  while (i < L.length) {
+    const b = L[i].trim();
+    if (!b) { i++; continue; }
+    if (b.startsWith('|')) {
+      const r = []; while (i < L.length && L[i].trim().startsWith('|')) r.push(L[i++].trim());
+      const sel = x => x.replace(/^\||\|$/g, '').split('|').map(c => c.trim()), isi = r.filter(x => !/^\|[\s:|-]+\|$/.test(x)).map(sel);
+      out.push('<div class="gulir"><table><tr>' + isi[0].map(c => `<th>${baris(c)}</th>`).join('') + '</tr>' + isi.slice(1).map(x => '<tr>' + x.map(c => `<td>${baris(c)}</td>`).join('') + '</tr>').join('') + '</table></div>');
+      continue;
+    }
+    const m = b.match(/^(\d+)[.)]\s+|^[-•*]\s+/);
+    if (m) {
+      const nomor = !!m[1], pola = nomor ? /^\d+[.)]\s+/ : /^[-•*]\s+/, r = [];
+      while (i < L.length && pola.test(L[i].trim())) r.push(L[i++].trim().replace(pola, ''));
+      const tag = nomor ? 'ol' : 'ul';
+      out.push(`<${tag}${nomor && +m[1] > 1 ? ` start="${m[1]}"` : ''}>${r.map(x => `<li>${baris(x)}</li>`).join('')}</${tag}>`);
+      continue;
+    }
+    const r = []; while (i < L.length && L[i].trim() && !/^(\||\d+[.)]\s|[-•*]\s)/.test(L[i].trim())) r.push(baris(L[i++].trim()));
+    out.push(`<p>${r.join('<br>')}</p>`);
+  }
+  return out.join('');
+}
+
+const tambah = (kelas, html) => { const e = document.createElement('div'); e.className = kelas; e.innerHTML = html; $('isi').append(e); return e; };
+const gulir = (e, block) => e.scrollIntoView({block, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+const kebawah = e => gulir(e, 'nearest'), keatas = e => gulir(e, 'start');      // setelah dijawab, mulai baca dari pertanyaannya
+
+async function tanya(q) {
+  q = q.trim();
+  if (sibuk || unggah || !Object.keys(dokumen).length) return;
+  if (q.length < 3) { $('q').focus(); return; }
+  sibuk = true; segarkan(); $('kosong').hidden = true; $('sisi').classList.remove('buka');
+  const p = tambah('tanya', aman(q));
+  const e = tambah('jawab', '<span class="titik" role="status" aria-label="Mencari jawaban"><span></span><span></span><span></span></span> Mencari di dokumen');
+  kebawah(e); const t0 = performance.now();
+  try {
+    const j = await kirimJson('/query', {pertanyaan:q, dokumen:pilih});
+    tampil(e, j, (performance.now() - t0) / 1000);
+  } catch (x) {
+    e.className = 'gagal'; e.textContent = x.message + ' ';
+    const u = document.createElement('button'); u.textContent = 'Coba lagi'; u.onclick = () => { e.previousElementSibling.remove(); e.remove(); tanya(q); }; e.append(document.createElement('br'), u);
+  }
+  sibuk = false; segarkan(); keatas(p); $('q').focus({preventScroll:true});
+}
+
+function tampil(e, j, detik) {
+  const tidakAda = j.jawaban.startsWith('Informasi tersebut tidak ditemukan'), dikutip = new Set((j.jawaban.match(/\[hal\.[^\]]+\]/gi) || []).flatMap(x => x.match(/\d+/g) || []).map(Number));
+  // sumber yang dikutip jawaban ditampilkan sebagai tombol; sisanya tetap ada di rincian pencarian
+  const pakai = [], ada = new Set();
+  for (const s of j.sumber) { const k = s.halaman + s.jenis + s.judul; if (dikutip.has(s.halaman) && !ada.has(k)) { ada.add(k); pakai.push(s); } }
+  e.innerHTML = markdown(j.jawaban) + (tidakAda ? '<p>Coba gunakan istilah yang dipakai di laporan, atau tanyakan bagian lain.</p>' : '') +
+    (j.peringatan.length ? `<div class="ingat"><strong>Periksa lagi ke sumbernya.</strong> ${j.peringatan.map(aman).join(' ')}</div>` : '') +
+    (pakai.length ? `<div class="sumber"><h3>Lihat di dokumen</h3><div class="keping">${pakai.slice(0, 4).map(s => `<button type="button" aria-pressed="false" data-i="${j.sumber.indexOf(s)}" title="${aman(s.judul)}">Hal. ${s.halaman}, ${JENIS[s.jenis] || s.jenis}</button>`).join('')}</div></div>` : '') +
+    `<div class="aksi"><button type="button" class="salin">Salin jawaban</button><span>${detik.toFixed(1).replace('.', ',')} detik</span></div>
+    <details><summary>Rincian pencarian (${j.sumber.length} bagian)</summary><div class="gulir"><table><tr><th>Halaman</th><th>Jenis</th><th>Judul</th><th>Vektor</th><th>BM25</th></tr>${j.sumber.map((s, i) => `<tr><td><button type="button" class="rujuk" data-i="${i}">hal. ${s.halaman}</button></td><td>${JENIS[s.jenis] || s.jenis}</td><td>${aman(s.judul.slice(0, 70)) || '(tanpa judul)'}</td><td>${s.kemiripan_vektor ?? '-'}</td><td>${s.bm25 ?? '-'}</td></tr>`).join('')}</table></div></details>`;
+  e.onclick = ev => {
+    const b = ev.target.closest('button'); if (!b) return;
+    if (b.classList.contains('salin')) { navigator.clipboard.writeText(j.jawaban).then(() => { b.textContent = 'Tersalin'; setTimeout(() => b.textContent = 'Salin jawaban', 1500); }, () => b.textContent = 'Gagal menyalin'); return; }
+    const s = b.dataset.i ? j.sumber[b.dataset.i] : pakai.find(x => x.halaman === +b.dataset.hal) || {dokumen: j.sumber[0].dokumen, halaman:+b.dataset.hal, kotak:[]};
+    if (b.dataset.i || b.dataset.hal) buka(s, b);
+  };
+}
+
+function buka(s, asal) {
+  lihat = {...s, asal: asal || lihat?.asal};
+  document.body.classList.add('lihat'); $('lihat').hidden = false;
+  document.querySelectorAll('.keping button').forEach(b => b.setAttribute('aria-pressed', b === asal));
+  const total = dokumen[s.dokumen]?.halaman || s.halaman;
+  $('judul').textContent = `Halaman ${s.halaman} dari ${total}`; $('mundur').disabled = s.halaman <= 1; $('maju').disabled = s.halaman >= total;
+  const g = $('gambar'), k = s.kotak || []; $('sorot').hidden = true; $('pesan').hidden = true; $('lembar').hidden = false;
+  g.alt = `Halaman ${s.halaman} ${s.dokumen}`;
+  g.onload = () => { if (k.length !== 4) { $('kanvas').scrollTop = 0; return; }
+    const o = $('sorot'), p = v => v * 100 + '%'; o.style.left = p(k[0]); o.style.top = p(k[1]); o.style.width = p(k[2] - k[0]); o.style.height = p(k[3] - k[1]); o.hidden = false; o.scrollIntoView({block:'nearest', inline:'nearest'}); };
+  g.onerror = () => { $('lembar').hidden = true; $('pesan').hidden = false; $('pesan').textContent = 'Gambar halaman belum tersedia. Unggah ulang PDF ini, lalu coba lagi.'; };
+  g.src = `/pages/${encodeURIComponent(s.dokumen)}/${s.halaman}`;
+}
+const geser = n => buka({dokumen:lihat.dokumen, halaman:lihat.halaman + n, kotak:[]});
+$('mundur').onclick = () => geser(-1); $('maju').onclick = () => geser(1);
+$('besar').onclick = () => { const b = $('besar'), a = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', a); b.textContent = a ? 'Paskan' : 'Perbesar'; $('lembar').style.width = a ? '180%' : ''; $('sorot').hidden || $('sorot').scrollIntoView({block:'nearest', inline:'nearest'}); };
+$('tutup').onclick = () => { document.body.classList.remove('lihat'); $('lihat').hidden = true; document.querySelectorAll('.keping button').forEach(b => b.setAttribute('aria-pressed', false)); lihat?.asal?.focus?.(); };
+$('menu').onclick = () => $('menu').setAttribute('aria-expanded', $('sisi').classList.toggle('buka'));
+document.addEventListener('click', e => { if (!e.target.closest('aside,#menu')) { $('sisi').classList.remove('buka'); $('menu').setAttribute('aria-expanded', false); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('lihat').hidden) $('tutup').click(); $('sisi').classList.remove('buka'); } });
+
+document.querySelectorAll('.contoh').forEach(u => {
+  u.innerHTML = CONTOH.map(q => `<li><button type="button">${aman(q)}</button></li>`).join('');
+  u.onclick = e => { const b = e.target.closest('button'); if (b) tanya(b.textContent); };
+});
+$('file').onchange = e => unggahPdf(e.target.files[0]);
+for (const n of ['dragover', 'dragleave', 'drop']) document.addEventListener(n, e => { e.preventDefault(); document.body.classList.toggle('seret', n === 'dragover'); if (n === 'drop') unggahPdf(e.dataTransfer.files[0]); });
+const q = $('q'), tinggi = () => { q.style.height = 'auto'; q.style.height = q.scrollHeight + 'px'; };
+q.oninput = tinggi;
+q.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('form').requestSubmit(); } };
+$('form').onsubmit = e => { e.preventDefault(); if (sibuk || $('kirim').disabled) return; const v = q.value; if (v.trim().length < 3) return; q.value = ''; tinggi(); tanya(v); };
+segarkan(); muat();
+</script>
+</body>
+</html>
