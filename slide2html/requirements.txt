@@ -1,0 +1,9 @@
+opencv-python-headless>=4.9
+numpy>=1.26
+pillow>=10
+rapidocr-onnxruntime>=1.2.3
+pytesseract>=0.3.10
+# hanya untuk evaluasi.py dan notebook
+playwright>=1.45
+matplotlib>=3.8
+jupyter>=1.0

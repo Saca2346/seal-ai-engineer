@@ -1,0 +1,67 @@
+[
+  {
+    "slide": "01_putih",
+    "teks": 11,
+    "terdeteksi": 11,
+    "berlebih": 0,
+    "cer_persen": 0.0,
+    "geser_px": 1.0,
+    "geser_maks_px": 1.5,
+    "iou": 0.918,
+    "galat_ukuran_persen": 0.8,
+    "beda_warna_rgb": 0.0,
+    "tebal_benar": "11/11"
+  },
+  {
+    "slide": "02_gelap",
+    "teks": 6,
+    "terdeteksi": 6,
+    "berlebih": 0,
+    "cer_persen": 0.0,
+    "geser_px": 0.75,
+    "geser_maks_px": 1.8,
+    "iou": 0.983,
+    "galat_ukuran_persen": 0.3,
+    "beda_warna_rgb": 1.7,
+    "tebal_benar": "6/6"
+  },
+  {
+    "slide": "03_foto",
+    "teks": 3,
+    "terdeteksi": 3,
+    "berlebih": 0,
+    "cer_persen": 0.0,
+    "geser_px": 0.0,
+    "geser_maks_px": 0.5,
+    "iou": 0.992,
+    "galat_ukuran_persen": 0.6,
+    "beda_warna_rgb": 10.8,
+    "tebal_benar": "3/3"
+  },
+  {
+    "slide": "04_tabel",
+    "teks": 21,
+    "terdeteksi": 20,
+    "berlebih": 0,
+    "cer_persen": 2.07,
+    "geser_px": 1.12,
+    "geser_maks_px": 2.69,
+    "iou": 0.881,
+    "galat_ukuran_persen": 0.4,
+    "beda_warna_rgb": 4.2,
+    "tebal_benar": "20/20"
+  },
+  {
+    "slide": "05_serif",
+    "teks": 6,
+    "terdeteksi": 6,
+    "berlebih": 0,
+    "cer_persen": 0.0,
+    "geser_px": 0.5,
+    "geser_maks_px": 1.0,
+    "iou": 0.974,
+    "galat_ukuran_persen": 1.0,
+    "beda_warna_rgb": 10.2,
+    "tebal_benar": "6/6"
+  }
+]
