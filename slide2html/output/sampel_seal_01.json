@@ -1,0 +1,72 @@
+[
+  {
+    "isi": "Profile Image Studio",
+    "x": 108.0,
+    "y": 76.0,
+    "w": 406.0,
+    "h": 41.0,
+    "warna": "#276db0",
+    "ukuran": 39.9,
+    "tebal": 500,
+    "font": "Lexend",
+    "spasi": -0.22,
+    "rata": "left",
+    "yakin": 0.899
+  },
+  {
+    "isi": "Profile Image",
+    "x": 114.0,
+    "y": 342.0,
+    "w": 791.0,
+    "h": 120.0,
+    "warna": "#0278d8",
+    "ukuran": 114.9,
+    "tebal": 700,
+    "font": "Lexend",
+    "spasi": -1.683,
+    "rata": "left",
+    "yakin": 0.881
+  },
+  {
+    "isi": "Studio",
+    "x": 108.0,
+    "y": 475.0,
+    "w": 369.0,
+    "h": 94.0,
+    "warna": "#0278d9",
+    "ukuran": 114.9,
+    "tebal": 700,
+    "font": "Lexend",
+    "spasi": -1.804,
+    "rata": "left",
+    "yakin": 0.782
+  },
+  {
+    "isi": "Mari Memungkinkan Transformasi",
+    "x": 109.0,
+    "y": 618.0,
+    "w": 742.0,
+    "h": 47.0,
+    "warna": "#e6fafd",
+    "ukuran": 45.2,
+    "tebal": 400,
+    "font": "Lexend",
+    "spasi": -0.1,
+    "rata": "left",
+    "yakin": 0.924
+  },
+  {
+    "isi": "Digital Bersama Kami",
+    "x": 109.0,
+    "y": 673.0,
+    "w": 474.0,
+    "h": 46.0,
+    "warna": "#e5fafc",
+    "ukuran": 45.2,
+    "tebal": 400,
+    "font": "Lexend",
+    "spasi": -0.341,
+    "rata": "left",
+    "yakin": 0.863
+  }
+]
